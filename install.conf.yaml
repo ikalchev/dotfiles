@@ -19,6 +19,7 @@
       path: zed
       create: true
     ~/.config/starship.toml: starship.toml
+    ~/.config/ghostty: ghostty
 
 
 - shell:
