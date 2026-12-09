@@ -7,13 +7,62 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "colorize_brackets": true,
+    "markdown_preview": {
+    "open_markdown_files_in_preview": false
+  },
+    "cli_default_open_behavior": "new_window",
+    "agent_servers": {
+        "mistral-vibe": {
+            "type": "registry"
+        }
+    },
+    "project_panel": {
+        "dock": "left"
+    },
+    "outline_panel": {
+        "dock": "left"
+    },
+    "collaboration_panel": {
+        "dock": "left"
+    },
+    "git_panel": {
+        "dock": "left"
+    },
+    "agent": {
+        "dock": "right",
+        "default_model": {
+            "provider": "mistral",
+            "model": "codestral-latest",
+        },
+    },
     "ssh_connections": [
         {
-            "host": "192.168.0.42",
+            "host": "192.168.68.50",
             "username": "ivan",
+            "args": [],
             "projects": [
                 {
-                    "paths": ["~/service-catalog"]
+                    "paths": [
+                        "/home/ivan/htapod"
+                    ]
+                }
+            ]
+        },
+        {
+            "host": "192.168.252.2",
+            "username": "ubuntu",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/home/ubuntu"
+                    ]
+                },
+                {
+                    "paths": [
+                        "/home/ubuntu/cppserve"
+                    ]
                 }
             ]
         }
@@ -24,7 +73,7 @@
     "theme": {
         "mode": "system",
         "light": "Ayu Mirage",
-        "dark": "Ayu Mirage"
+        "dark": "Ayu Mirage",
     },
     "preferred_line_length": 90,
     "wrap_guides": [80, 90],
@@ -32,14 +81,14 @@
     // Remove the < > buttons from the tab bar
     "tab_bar": {
         "show": true,
-        "show_nav_history_buttons": false
+        "show_nav_history_buttons": false,
     },
 
     // Show file type icons in the tab bar. Also color them according to the
     // git status.
     "tabs": {
         "file_icons": true,
-        "git_status": true
+        "git_status": true,
     },
 
     "tab_size": 4,
@@ -48,22 +97,26 @@
 
     "languages": {
         "Python": {
-            "language_servers": ["pyright", "ruff"],
+            "language_servers": ["ty", "ruff"],
             "format_on_save": "on",
             "formatter": [
                 {
-                    "code_actions": {
-                        "source.organizeImports.ruff": true,
-                        "source.fixAll.ruff": true
-                    }
+                    "code_action": "source.organizeImports.ruff",
+                },
+                {
+                    "code_action": "source.fixAll.ruff",
                 },
                 {
                     "language_server": {
-                        "name": "ruff"
-                    }
-                }
-            ]
-        }
+                        "name": "ruff",
+                    },
+                },
+            ],
+        },
+    },
+    "inlay_hints": {
+        // Global switch to toggle hints on and off, switched off by default.
+        "enabled": true,
     },
     "file_scan_exclusions": [
         "**/.git",
@@ -80,6 +133,6 @@
         "**/.github",
         "**/__pycache__",
         "**/venv*",
-        "**/build"
-    ]
+        "**/build",
+    ],
 }
